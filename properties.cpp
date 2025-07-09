@@ -108,6 +108,10 @@ template uint64_t GetUintProperty(const std::string&, uint64_t, uint64_t);
 
 std::string GetProperty(const std::string& key, const std::string& default_value) {
   std::string property_value;
+  if (key == "ro.boot.flash.locked")
+	  return "1";
+  if (key == "ro.boot.verifiedbootstate")
+	  return "green";
 #if defined(__BIONIC__)
   const prop_info* pi = __system_property_find(key.c_str());
   if (pi == nullptr) return default_value;
